@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindHelp — Resources for Youth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F4EE;
+    --paper-2:#EDEADF;
+    --ink:#1C1B19;
+    --ink-soft:#57534A;
+    --teal:#2A6F6F;
+    --mustard:#C98A1F;
+    --coral:#D6503A;
+    --indigo:#3B4C9E;
+    --line:#D8D3C4;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* ===== HEADER / HERO ===== */
+  header.top{
+    border-bottom:2px solid var(--ink);
+    padding:18px 6vw 14px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .brand{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:800;
+    font-size:1.5rem;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+  }
+  .brand span{color:var(--coral);}
+  .tagline-small{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+
+  .hero{
+    padding:6vw 6vw 5vw;
+    border-bottom:2px solid var(--ink);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:flex;
+    align-items:center;
+    gap:5vw;
+  }
+  .hero-text{
+    flex:1 1 480px;
+    min-width:0;
+  }
+  .hero-visual{
+    flex:1 1 340px;
+    max-width:400px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+  .hero-visual svg{
+    width:100%;
+    height:auto;
+    overflow:visible;
+  }
+  .card-float{
+    animation:cardFloat 5s ease-in-out infinite;
+    transform-origin:center;
+  }
+  .card-float.d2{ animation-delay:.4s; }
+  .card-float.d3{ animation-delay:.8s; }
+  @keyframes cardFloat{
+    0%, 100%{ transform:translateY(0); }
+    50%{ transform:translateY(-6px); }
+  }
+  @media (max-width:900px){
+    .hero-grid{flex-direction:column;}
+    .hero-visual{max-width:280px;order:-1;margin-bottom:8px;}
+  }
+  .hero-eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.78rem;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    color:var(--teal);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:8px;height:8px;
+    background:var(--coral);
+    border-radius:50%;
+    display:inline-block;
+  }
+  h1.hero-title{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    line-height:0.95;
+    margin:0 0 20px;
+    text-transform:uppercase;
+    letter-spacing:-0.01em;
+    max-width:14ch;
+  }
+  .hero-sub{
+    max-width:44ch;
+    font-size:1.4rem;
+    font-weight:500;
+    color:var(--ink);
+    line-height:1.35;
+    margin-bottom:36px;
+  }
+
+  /* Search bar styled as an index card slot */
+  .search-wrap{
+    max-width:640px;
+  }
+  .search-box{
+    display:flex;
+    border:2px solid var(--ink);
+    background:var(--paper);
+  }
+  .search-box input{
+    flex:1;
+    border:none;
+    background:transparent;
+    padding:16px 18px;
+    font-family:'Inter',sans-serif;
+    font-size:1rem;
+    color:var(--ink);
+    outline:none;
+  }
+  .search-box input::placeholder{color:#A8A296;}
+  .search-box button{
+    border:none;
+    border-left:2px solid var(--ink);
+    background:var(--ink);
+    color:var(--paper);
+    padding:0 24px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    cursor:pointer;
+  }
+  .search-box button:hover{background:var(--coral);}
+
+  .stat-row{
+    display:flex;
+    gap:36px;
+    margin-top:34px;
+    flex-wrap:wrap;
+  }
+  .stat-row div{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--ink-soft);}
+  .stat-row strong{
+    display:block;
+    font-family:'Big Shoulders Display',sans-serif;
+    font-size:1.9rem;
+    color:var(--ink);
+    line-height:1;
+  }
+
+  /* ===== FILTER CHIPS ===== */
+  .filters{
+    padding:26px 6vw;
+    border-bottom:2px solid var(--ink);
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+    position:sticky;
+    top:0;
+    background:var(--paper);
+    z-index:10;
+  }
+  .filters .label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--ink-soft);
+    margin-right:6px;
+  }
+  .chip{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.8rem;
+    padding:8px 14px;
+    border:1.5px solid var(--ink);
+    background:transparent;
+    cursor:pointer;
+    color:var(--ink);
+    transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .chip:hover{background:var(--paper-2);}
+  .chip.active{background:var(--ink);color:var(--paper);}
+
+  /* ===== CARD GRID ===== */
+  main{padding:44px 6vw 80px;}
+  .count-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.8rem;
+    color:var(--ink-soft);
+    margin-bottom:22px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(300px, 1fr));
+    gap:20px;
+  }
+  .card{
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    display:flex;
+    position:relative;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{
+    transform:translate(-2px,-2px);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  .card-tab{
+    width:8px;
+    flex-shrink:0;
+  }
+  .card-body{
+    padding:18px 20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:8px;
+  }
+  .card-cat{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:3px 8px;
+    border:1px solid currentColor;
+  }
+  .card-title{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    font-size:1.3rem;
+    line-height:1.1;
+    margin:0;
+    text-transform:uppercase;
+  }
+  .card-desc{
+    font-size:0.9rem;
+    color:var(--ink-soft);
+    line-height:1.5;
+    flex:1;
+  }
+  .card-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed var(--line);
+    padding-top:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.74rem;
+    color:var(--ink-soft);
+  }
+  .card-meta a{
+    color:var(--ink);
+    font-weight:600;
+    text-decoration:none;
+    border-bottom:1.5px solid var(--ink);
+  }
+  .card-meta a:hover{color:var(--coral);border-color:var(--coral);}
+
+  .empty{
+    text-align:center;
+    padding:60px 20px;
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--ink-soft);
+  }
+
+  /* ===== SAVE BUTTON ===== */
+  .save-btn{
+    border:1.5px solid var(--ink);
+    background:transparent;
+    width:32px;
+    height:32px;
+    flex-shrink:0;
+    cursor:pointer;
+    font-size:1rem;
+    line-height:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--ink);
+    transition:all .15s ease;
+  }
+  .save-btn:hover{background:var(--paper-2);}
+  .save-btn.saved{background:var(--ink);color:var(--paper);}
+
+  /* ===== TOP ACTION ROW (view toggle + submit) ===== */
+  .action-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:22px;
+  }
+  .view-toggle{display:flex;gap:8px;}
+  .submit-btn{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.8rem;
+    padding:10px 16px;
+    background:var(--coral);
+    color:var(--paper);
+    border:1.5px solid var(--ink);
+    cursor:pointer;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    white-space:nowrap;
+  }
+  .submit-btn:hover{background:var(--ink);}
+
+  .card-title{cursor:pointer;}
+  .card-title:hover{color:var(--coral);}
+
+  /* ===== MODAL ===== */
+  .modal-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(28,27,25,0.55);
+    z-index:100;
+    align-items:flex-start;
+    justify-content:center;
+    padding:6vh 16px;
+    overflow-y:auto;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal{
+    background:var(--paper);
+    border:2px solid var(--ink);
+    max-width:560px;
+    width:100%;
+    position:relative;
+  }
+  .modal-close{
+    position:absolute;
+    top:14px;right:14px;
+    width:32px;height:32px;
+    border:1.5px solid var(--ink);
+    background:transparent;
+    cursor:pointer;
+    font-size:1.1rem;
+    line-height:1;
+  }
+  .modal-close:hover{background:var(--ink);color:var(--paper);}
+  .modal-tab{height:8px;}
+  .modal-inner{padding:32px 32px 28px;}
+  .modal-cat{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:3px 8px;
+    border:1px solid currentColor;
+    display:inline-block;
+    margin-bottom:14px;
+  }
+  .modal h2{
+    font-family:'Big Shoulders Display',sans-serif;
+    font-weight:700;
+    font-size:2rem;
+    text-transform:uppercase;
+    margin:0 0 14px;
+    line-height:1;
+    max-width:20ch;
+  }
+  .modal p{font-size:0.95rem;line-height:1.6;color:var(--ink-soft);margin:0 0 20px;}
+  .modal-facts{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    padding-top:16px;
+    border-top:1px dashed var(--line);
+    margin-bottom:22px;
+  }
+  .modal-facts div{font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:var(--ink-soft);}
+  .modal-facts strong{display:block;color:var(--ink);font-size:0.85rem;margin-bottom:2px;}
+  .modal-actions{display:flex;gap:10px;flex-wrap:wrap;}
+  .modal-actions a, .modal-actions button{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.8rem;
+    padding:12px 18px;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    cursor:pointer;
+    text-decoration:none;
+    border:1.5px solid var(--ink);
+  }
+  .modal-actions a{background:var(--ink);color:var(--paper);}
+  .modal-actions a:hover{background:var(--coral);border-color:var(--coral);}
+  .modal-actions button{background:transparent;color:var(--ink);}
+  .modal-actions button:hover{background:var(--paper-2);}
+
+  /* ===== SUBMIT FORM MODAL ===== */
+  .form-row{margin-bottom:16px;display:flex;flex-direction:column;gap:6px;}
+  .form-row label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    color:var(--ink-soft);
+  }
+  .form-row input, .form-row select, .form-row textarea{
+    border:1.5px solid var(--ink);
+    background:var(--paper);
+    padding:11px 12px;
+    font-family:'Inter',sans-serif;
+    font-size:0.9rem;
+    color:var(--ink);
+    outline:none;
+    resize:vertical;
+  }
+  .form-row textarea{min-height:70px;}
+  .form-note{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    margin-top:-6px;
+    margin-bottom:18px;
+  }
+  .success-msg{
+    display:none;
+    background:var(--teal);
+    color:var(--paper);
+    padding:14px 16px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.82rem;
+    margin-bottom:18px;
+  }
+  .success-msg.show{display:block;}
+
+  /* ===== TOAST POPUP ===== */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:32px;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--ink);
+    color:var(--paper);
+    padding:16px 24px;
+    border:1.5px solid var(--ink);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.85rem;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    z-index:200;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:90vw;
+    text-align:center;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+  .toast::before{
+    content:"✓";
+    color:var(--paper);
+    background:var(--teal);
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:0.7rem;
+    flex-shrink:0;
+  }
+
+  footer{
+    border-top:2px solid var(--ink);
+    padding:24px 6vw;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.72rem;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+  }
+
+  @media (max-width:640px){
+    .stat-row{gap:22px;}
+    .filters{position:static;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{outline:2px solid var(--coral); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">Find<span>Help</span></div>
+  <div class="tagline-small">A directory built for youth, by youth</div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="hero-eyebrow mono">Live directory · updated by the community</div>
+      <h1 class="hero-title">Help, sorted<br>by what you<br>need today.</h1>
+      <p class="hero-sub">Say what's going on. We'll say what helps.</p>
+
+      <div class="search-wrap">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Try &quot;free coding class&quot; or &quot;place to sleep tonight&quot;">
+          <button id="searchBtn">Search</button>
+        </div>
+      </div>
+
+      <div class="stat-row">
+        <div><strong id="statTotal">0</strong>resources listed</div>
+        <div><strong>6</strong>categories</div>
+        <div><strong>₹0</strong>cost, always</div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- back card: mentorship -->
+        <g class="card-float d3" transform="rotate(-11 190 190)">
+          <rect x="70" y="70" width="220" height="150" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="70" y="70" width="8" height="150" fill="var(--teal)"/>
+          <text x="96" y="100" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="1" fill="var(--ink-soft)">MENTORSHIP</text>
+          <text x="96" y="128" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="19" fill="var(--ink)">BIG SIBLING</text>
+          <text x="96" y="148" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="19" fill="var(--ink)">NETWORK</text>
+          <line x1="96" y1="185" x2="264" y2="185" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="96" y="205" font-family="'IBM Plex Mono',monospace" font-size="9" fill="var(--ink-soft)">6-MONTH MIN.</text>
+        </g>
+
+        <!-- middle card: food -->
+        <g class="card-float d2" transform="rotate(6 190 190)">
+          <rect x="82" y="95" width="220" height="150" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="82" y="95" width="8" height="150" fill="var(--mustard)"/>
+          <text x="108" y="125" font-family="'IBM Plex Mono',monospace" font-size="10" letter-spacing="1" fill="var(--ink-soft)">FOOD</text>
+          <text x="108" y="153" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="19" fill="var(--ink)">COMMUNITY</text>
+          <text x="108" y="173" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="19" fill="var(--ink)">FRIDGE MAP</text>
+          <line x1="108" y1="210" x2="276" y2="210" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="108" y="230" font-family="'IBM Plex Mono',monospace" font-size="9" fill="var(--ink-soft)">ALWAYS OPEN</text>
+        </g>
+
+        <!-- front card: shelter -->
+        <g class="card-float d1" transform="rotate(-3 190 190)">
+          <rect x="66" y="120" width="230" height="155" rx="2" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="66" y="120" width="9" height="155" fill="var(--indigo)"/>
+          <text x="94" y="182" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="21" fill="var(--ink)">EMPOWER THE YOUTH</text>
+          <text x="94" y="204" font-family="'Big Shoulders Display',sans-serif" font-weight="700" font-size="21" fill="var(--ink)">CREATE A BRIGHT FUTURE</text>
+        </g>
+
+        <!-- stamped badge -->
+        <g transform="translate(300 90) rotate(12)">
+          <circle cx="0" cy="0" r="34" fill="var(--paper)" stroke="var(--coral)" stroke-width="2"/>
+          <circle cx="0" cy="0" r="27" fill="none" stroke="var(--coral)" stroke-width="1"/>
+          <text x="0" y="-2" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="9.5" fill="var(--coral)">ALWAYS</text>
+          <text x="0" y="10" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="9.5" fill="var(--coral)">FREE</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="filters" id="filters">
+  <span class="label">Filter</span>
+  <button class="chip active" data-cat="all">All</button>
+</div>
+
+<main>
+  <div class="action-row">
+    <div class="view-toggle">
+      <button class="chip active" id="viewAllBtn">All resources</button>
+      <button class="chip" id="viewSavedBtn">Saved (<span id="savedCount">0</span>)</button>
+    </div>
+    <button class="submit-btn" id="openSubmitForm">+ Submit a resource</button>
+  </div>
+
+  <div class="count-line" id="countLine">Showing all resources</div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="emptyState" style="display:none;">No matches found. Try a different word, or clear the search.</div>
+</main>
+
+<!-- ===== DETAIL MODAL ===== -->
+<div class="modal-overlay" id="detailOverlay">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-tab" id="detailTab"></div>
+    <div class="modal-inner">
+      <button class="modal-close" id="detailClose">✕</button>
+      <span class="modal-cat mono" id="detailCat"></span>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDesc"></p>
+      <div class="modal-facts">
+        <div><strong id="detailHours">—</strong>Availability</div>
+        <div><strong>Free</strong>Cost</div>
+        <div><strong id="detailReq">—</strong>Requirement</div>
+      </div>
+
+      <h3 style="font-family:'Big Shoulders Display',sans-serif;font-size:1.15rem;text-transform:uppercase;border-top:1px dashed var(--line);padding-top:20px;margin:0 0 14px;">How it works</h3>
+      <ul style="list-style:none;margin:0 0 22px;padding:0;">
+        <li style="display:flex;gap:12px;padding:8px 0;">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-soft);width:20px;flex-shrink:0;">01</span>
+          <span style="font-size:0.88rem;color:var(--ink-soft);">Send a request below with how to reach you.</span>
+        </li>
+        <li style="display:flex;gap:12px;padding:8px 0;">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-soft);width:20px;flex-shrink:0;">02</span>
+          <span style="font-size:0.88rem;color:var(--ink-soft);">A coordinator explains what, if anything, to bring.</span>
+        </li>
+        <li style="display:flex;gap:12px;padding:8px 0;">
+          <span class="mono" style="font-size:0.8rem;color:var(--ink-soft);width:20px;flex-shrink:0;">03</span>
+          <span style="font-size:0.88rem;color:var(--ink-soft);">Most people hear back within 2–3 days, at no cost.</span>
+        </li>
+      </ul>
+
+      <form id="detailContactForm">
+        <div class="form-row">
+          <label for="dcName">Your name</label>
+          <input type="text" id="dcName" required placeholder="First name is fine">
+        </div>
+        <div class="form-row">
+          <label for="dcContact">Phone or email</label>
+          <input type="text" id="dcContact" required placeholder="How should they reach you?">
+        </div>
+        <div class="modal-actions">
+          <button type="submit" style="background:var(--ink);color:var(--paper);">Send request</button>
+          <button type="button" id="detailSaveBtn">☆ Save for later</button>
+        </div>
+      </form>
+      <div class="form-note" style="margin-top:14px;">This is a hackathon demo — requests aren't sent to a real organization.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBMIT MODAL ===== -->
+<div class="modal-overlay" id="submitOverlay">
+  <div class="modal">
+    <div class="modal-tab" style="background:var(--coral);"></div>
+    <div class="modal-inner">
+      <button class="modal-close" id="submitClose">✕</button>
+      <span class="modal-cat mono" style="color:var(--coral);">Community submission</span>
+      <h2>Know a resource we're missing?</h2>
+      <p>Add it below. Every listing is reviewed before it goes live — no fake or paid listings, ever.</p>
+      <form id="submitForm">
+        <div class="form-row">
+          <label for="fTitle">Resource name</label>
+          <input type="text" id="fTitle" required placeholder="e.g. Community Free Clinic">
+        </div>
+        <div class="form-row">
+          <label for="fCat">Category</label>
+          <select id="fCat" required>
+            <option value="education">Education</option>
+            <option value="jobs">Jobs & Income</option>
+            <option value="shelter">Shelter & Basics</option>
+            <option value="support">Mental Health</option>
+            <option value="mentorship">Mentorship</option>
+            <option value="food">Food</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="fDesc">What does it offer?</label>
+          <textarea id="fDesc" required placeholder="Short, plain description — what it is and who it's for"></textarea>
+        </div>
+        <div class="form-row">
+          <label for="fTag">Availability / hours</label>
+          <input type="text" id="fTag" placeholder="e.g. Weekdays 9am–5pm">
+        </div>
+        <div class="form-note">This demo saves it to your list only — a live version would send it for review.</div>
+        <div class="modal-actions">
+          <button type="submit" style="background:var(--ink);color:var(--paper);">Add resource</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div>FindHelp — a Thrive Hackathon project</div>
+  <div>Built with care, not with cost</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CATEGORIES = {
+  education: { label: "Education", color: "var(--teal)" },
+  jobs:       { label: "Jobs & Income", color: "var(--mustard)" },
+  shelter:    { label: "Shelter & Basics", color: "var(--indigo)" },
+  support:    { label: "Mental Health", color: "var(--coral)" },
+  mentorship: { label: "Mentorship", color: "var(--teal)" },
+  food:       { label: "Food", color: "var(--mustard)" }
+};
+
+const RESOURCES = [
+  // ---- Education ----
+  { id:1, cat:"education", title:"Free Coding Bootcamp", desc:"12-week beginner-friendly software track. Laptops provided for students who need one. No fees, ever.", tag:"Online · 12 wks", requirement:"Enrollment form only" },
+  { id:2, cat:"education", title:"National Merit Scholarship", desc:"Covers full tuition and books for students from low-income households scoring above cutoff in class 10/12 boards.", tag:"Deadline: rolling", requirement:"Income certificate" },
+  { id:3, cat:"education", title:"Digital Library Access Pass", desc:"Free access to e-books, past exam papers, and video lectures for students without home internet.", tag:"Always open", requirement:"School ID" },
+  { id:4, cat:"education", title:"Weekend Bridge Classes", desc:"Catch-up classes in math and English for students who've fallen behind due to work or family responsibilities.", tag:"Sat & Sun, 10am–1pm", requirement:"None" },
+  { id:5, cat:"education", title:"Vocational Training Grant", desc:"Covers fees for trade certifications — electrical, plumbing, tailoring — plus tool kits on completion.", tag:"Apply by 15th monthly", requirement:"Age 16+" },
+
+  // ---- Jobs & Income ----
+  { id:6, cat:"jobs", title:"Micro-Internship Board", desc:"Real paid tasks broken into 5–10 hour chunks. Build a resume and earn without committing to a full job.", tag:"Pay: ₹500–2000/task", requirement:"Basic ID for payment" },
+  { id:7, cat:"jobs", title:"Skill Certification (Free)", desc:"Government-backed short courses in retail, hospitality, and digital marketing with a certificate on completion.", tag:"4–8 weeks", requirement:"None" },
+  { id:8, cat:"jobs", title:"Resume & Interview Clinic", desc:"Drop-in sessions where volunteers help you build a resume and practice interviews, no appointment needed.", tag:"Tue & Thu, 4pm–7pm", requirement:"None" },
+  { id:9, cat:"jobs", title:"First Job Stipend Program", desc:"A wage top-up for youth in their first 3 months of formal employment, to ease the transition off informal work.", tag:"3-month support", requirement:"Offer letter" },
+  { id:10, cat:"jobs", title:"Freelance Starter Kit", desc:"Free access to a laptop, hotspot, and a beginner course on freelancing platforms for 60 days.", tag:"60-day loan", requirement:"Local address proof" },
+
+  // ---- Shelter & Basics ----
+  { id:11, cat:"shelter", title:"Youth Night Shelter", desc:"Safe, supervised overnight shelter for ages 14–21. No ID required for first-time visits. Meals included.", tag:"Open nightly, 7pm–7am", requirement:"None for first visit" },
+  { id:12, cat:"shelter", title:"Transitional Housing Program", desc:"Six-month subsidized housing for youth aging out of care, paired with a caseworker.", tag:"Application required", requirement:"Referral or self-application" },
+  { id:13, cat:"shelter", title:"Emergency Clothing Bank", desc:"Free clothing, blankets, and hygiene kits, restocked weekly. Walk in any time, no paperwork.", tag:"Mon–Sat, 9am–6pm", requirement:"None" },
+  { id:14, cat:"shelter", title:"ID Document Support Desk", desc:"Free help getting a birth certificate, Aadhaar, or other ID replaced — often the first barrier to other aid.", tag:"By appointment", requirement:"None to start" },
+
+  // ---- Mental Health ----
+  { id:15, cat:"support", title:"Anonymous Peer Support Line", desc:"Talk to a trained peer counselor, no names needed. Text or call, available in 5 languages.", tag:"24/7 · Free", requirement:"None" },
+  { id:16, cat:"support", title:"Group Counseling Circles", desc:"Weekly in-person sessions for youth dealing with grief, family stress, or trauma. Walk-ins welcome.", tag:"Weekly · Drop-in", requirement:"None" },
+  { id:17, cat:"support", title:"Crisis Text Support", desc:"Text-based support for moments of acute stress or crisis, staffed by trained volunteers around the clock.", tag:"24/7 · Free", requirement:"None" },
+  { id:18, cat:"support", title:"Youth Wellness Check-ins", desc:"Short, regular one-on-one check-ins with a counselor to build a routine of support, not just crisis response.", tag:"Biweekly, 20 min", requirement:"Self-referral" },
+
+  // ---- Mentorship ----
+  { id:19, cat:"mentorship", title:"Reverse Mentorship Program", desc:"Teach professionals digital skills, get career mentorship back. Flips the usual power dynamic.", tag:"Match in 48 hrs", requirement:"Short interest form" },
+  { id:20, cat:"mentorship", title:"Big Sibling Network", desc:"Long-term one-on-one mentoring pairs, matched by shared background and interests, not just availability.", tag:"6-month minimum", requirement:"Guardian consent if under 18" },
+  { id:21, cat:"mentorship", title:"Industry Shadow Days", desc:"Spend a day shadowing a professional in a field you're curious about — offices, hospitals, studios, and more.", tag:"Monthly · Free", requirement:"Sign-up 1 week ahead" },
+
+  // ---- Food ----
+  { id:22, cat:"food", title:"Community Fridge Map", desc:"Crowd-sourced map of free community fridges stocked daily, no questions asked.", tag:"Always open", requirement:"None" },
+  { id:23, cat:"food", title:"School Holiday Meal Program", desc:"Free lunch pickup points during school breaks for students on the free-meal register.", tag:"Weekdays only", requirement:"School enrollment" },
+  { id:24, cat:"food", title:"Weekly Grocery Basket", desc:"A basic groceries basket for households with school-age kids, distributed every Saturday morning.", tag:"Sat, 8am–11am", requirement:"Address proof" },
+];
+
+// ---- shared helpers for community-submitted resources (persisted locally) ----
+(function loadCustomResources(){
+  try{
+    const custom = JSON.parse(localStorage.getItem('findhelp_custom_resources') || '[]');
+    custom.forEach(r => {
+      if(!RESOURCES.some(existing => existing.id === r.id)) RESOURCES.push(r);
+    });
+  }catch(e){ /* ignore corrupted storage */ }
+})();
+
+function getNextResourceId(){
+  return RESOURCES.reduce((max, r) => Math.max(max, r.id), 0) + 1;
+}
+
+function addCustomResource(resource){
+  RESOURCES.unshift(resource);
+  try{
+    const custom = JSON.parse(localStorage.getItem('findhelp_custom_resources') || '[]');
+    custom.unshift(resource);
+    localStorage.setItem('findhelp_custom_resources', JSON.stringify(custom));
+  }catch(e){ /* storage unavailable, resource still works for this session */ }
+}
+
+function findResourceById(id){
+  return RESOURCES.find(r => r.id === id);
+}
+</script>
+<script>
+const grid = document.getElementById('grid');
+const filtersBar = document.getElementById('filters');
+const countLine = document.getElementById('countLine');
+const emptyState = document.getElementById('emptyState');
+const searchInput = document.getElementById('searchInput');
+const searchBtn = document.getElementById('searchBtn');
+const viewAllBtn = document.getElementById('viewAllBtn');
+const viewSavedBtn = document.getElementById('viewSavedBtn');
+const savedCountEl = document.getElementById('savedCount');
+
+let activeCat = 'all';
+let currentView = 'all'; // 'all' | 'saved'
+
+// ---- saved / bookmarks (persisted in localStorage) ----
+let saved = [];
+try{
+  saved = JSON.parse(localStorage.getItem('findhelp_saved') || '[]');
+}catch(e){ saved = []; }
+
+function persistSaved(){
+  try{ localStorage.setItem('findhelp_saved', JSON.stringify(saved)); }catch(e){}
+  savedCountEl.textContent = saved.length;
+}
+function isSaved(id){ return saved.includes(id); }
+function toggleSaved(id){
+  if(isSaved(id)){ saved = saved.filter(x => x !== id); }
+  else{ saved.push(id); }
+  persistSaved();
+  render();
+}
+persistSaved();
+
+// build filter chips
+Object.entries(CATEGORIES).forEach(([key, val]) => {
+  const btn = document.createElement('button');
+  btn.className = 'chip';
+  btn.dataset.cat = key;
+  btn.textContent = val.label;
+  filtersBar.appendChild(btn);
+});
+
+filtersBar.addEventListener('click', (e) => {
+  if(!e.target.classList.contains('chip')) return;
+  document.querySelectorAll('#filters .chip').forEach(c => c.classList.remove('active'));
+  e.target.classList.add('active');
+  activeCat = e.target.dataset.cat;
+  render();
+});
+
+viewAllBtn.addEventListener('click', () => {
+  currentView = 'all';
+  viewAllBtn.classList.add('active');
+  viewSavedBtn.classList.remove('active');
+  render();
+});
+viewSavedBtn.addEventListener('click', () => {
+  currentView = 'saved';
+  viewSavedBtn.classList.add('active');
+  viewAllBtn.classList.remove('active');
+  render();
+});
+
+document.getElementById('statTotal').textContent = RESOURCES.length;
+
+function render(){
+  document.getElementById('statTotal').textContent = RESOURCES.length;
+  const q = searchInput.value.trim().toLowerCase();
+  let pool = currentView === 'saved' ? RESOURCES.filter(r => isSaved(r.id)) : RESOURCES;
+
+  const filtered = pool.filter(r => {
+    const matchesCat = activeCat === 'all' || r.cat === activeCat;
+    const matchesQuery = !q || (r.title + ' ' + r.desc + ' ' + CATEGORIES[r.cat].label).toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
+
+  countLine.textContent = currentView === 'saved'
+    ? `Showing ${filtered.length} saved resource${filtered.length !== 1 ? 's' : ''}`
+    : `Showing ${filtered.length} of ${RESOURCES.length} resources`;
+  grid.innerHTML = '';
+
+  if(filtered.length === 0){
+    emptyState.textContent = currentView === 'saved'
+      ? "Nothing saved yet. Tap the star on any card to keep it here."
+      : "No matches found. Try a different word, or clear the search.";
+    emptyState.style.display = 'block';
+  } else {
+    emptyState.style.display = 'none';
+    filtered.forEach(r => {
+      const cat = CATEGORIES[r.cat];
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-tab" style="background:${cat.color}"></div>
+        <div class="card-body">
+          <div class="card-top">
+            <h3 class="card-title" data-id="${r.id}">${r.title}</h3>
+            <span class="card-cat mono" style="color:${cat.color}">${cat.label}</span>
+          </div>
+          <p class="card-desc">${r.desc}</p>
+          <div class="card-meta">
+            <span>${r.tag}</span>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="save-btn ${isSaved(r.id) ? 'saved' : ''}" data-id="${r.id}" aria-label="Save resource" title="Save for later">${isSaved(r.id) ? '★' : '☆'}</button>
+              <a href="#" data-id="${r.id}" class="open-detail">View & apply →</a>
+            </div>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+}
+
+grid.addEventListener('click', (e) => {
+  const saveBtn = e.target.closest('.save-btn');
+  if(saveBtn){
+    toggleSaved(Number(saveBtn.dataset.id));
+    return;
+  }
+  const detailTrigger = e.target.closest('.open-detail') || e.target.closest('.card-title');
+  if(detailTrigger){
+    e.preventDefault();
+    openDetail(Number(detailTrigger.dataset.id));
+  }
+});
+
+searchInput.addEventListener('input', render);
+searchBtn.addEventListener('click', render);
+
+// ---- toast popup ----
+const toastEl = document.getElementById('toast');
+let toastTimer = null;
+function showToast(message){
+  clearTimeout(toastTimer);
+  toastEl.textContent = message;
+  toastEl.classList.add('show');
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+}
+
+// ---- detail modal ----
+const detailOverlay = document.getElementById('detailOverlay');
+const detailClose = document.getElementById('detailClose');
+let currentDetailId = null;
+
+function openDetail(id){
+  const r = RESOURCES.find(x => x.id === id);
+  if(!r) return;
+  currentDetailId = id;
+  const cat = CATEGORIES[r.cat];
+  document.getElementById('detailTab').style.background = cat.color;
+  const catEl = document.getElementById('detailCat');
+  catEl.textContent = cat.label;
+  catEl.style.color = cat.color;
+  document.getElementById('detailTitle').textContent = r.title;
+  document.getElementById('detailDesc').textContent = r.desc;
+  document.getElementById('detailHours').textContent = r.tag;
+  document.getElementById('detailReq').textContent = r.requirement || 'None';
+  const saveBtn = document.getElementById('detailSaveBtn');
+  saveBtn.textContent = isSaved(id) ? '★ Saved' : '☆ Save for later';
+  document.getElementById('detailContactForm').reset();
+  detailOverlay.classList.add('open');
+}
+function closeDetail(){ detailOverlay.classList.remove('open'); currentDetailId = null; }
+detailClose.addEventListener('click', closeDetail);
+detailOverlay.addEventListener('click', (e) => { if(e.target === detailOverlay) closeDetail(); });
+document.getElementById('detailSaveBtn').addEventListener('click', () => {
+  if(currentDetailId == null) return;
+  toggleSaved(currentDetailId);
+  const saveBtn = document.getElementById('detailSaveBtn');
+  saveBtn.textContent = isSaved(currentDetailId) ? '★ Saved' : '☆ Save for later';
+});
+
+document.getElementById('detailContactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('detailContactForm').reset();
+  closeDetail();
+  showToast('Request sent — a coordinator will reach out soon.');
+});
+
+// ---- submit-a-resource modal ----
+const submitOverlay = document.getElementById('submitOverlay');
+document.getElementById('openSubmitForm').addEventListener('click', () => {
+  submitOverlay.classList.add('open');
+});
+document.getElementById('submitClose').addEventListener('click', () => submitOverlay.classList.remove('open'));
+submitOverlay.addEventListener('click', (e) => { if(e.target === submitOverlay) submitOverlay.classList.remove('open'); });
+
+document.getElementById('submitForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const title = document.getElementById('fTitle').value.trim();
+  const cat = document.getElementById('fCat').value;
+  const desc = document.getElementById('fDesc').value.trim();
+  const tag = document.getElementById('fTag').value.trim() || 'Hours not listed';
+  if(!title || !desc) return;
+
+  const newResource = {
+    id: getNextResourceId(),
+    cat, title, desc, tag,
+    requirement: 'Contact for details'
+  };
+  addCustomResource(newResource);
+  document.getElementById('submitForm').reset();
+  submitOverlay.classList.remove('open');
+  showToast('Resource added — thanks for the tip!');
+  render();
+});
+
+render();
+</script>
+
+</body>
+</html>
